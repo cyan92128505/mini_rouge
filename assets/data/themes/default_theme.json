@@ -1,0 +1,481 @@
+{
+  "id": "default",
+  "name": "Mini Rogue",
+  "balance": {
+    "maxLevel": 6,
+    "xpThresholds": [0, 6, 12, 18, 24, 30],
+    "xpToHpRatio": 0.5,
+    "featXpCost": 1,
+    "featHpCost": 2,
+    "supplyDepletionHpLoss": 3,
+    "maxConsumables": 2,
+    "maxArmor": 5,
+    "dotDamage": 1,
+    "reducePenalty": 1,
+    "weakenXpLoss": 2
+  },
+  "floors": [
+    {
+      "id": "floor_1",
+      "name": "Dungeon Entrance",
+      "order": 0,
+      "areaCount": 2,
+      "difficultyMultiplier": 1.0,
+      "bossId": "boss_goblin_king"
+    },
+    {
+      "id": "floor_2",
+      "name": "Dark Caverns",
+      "order": 1,
+      "areaCount": 2,
+      "difficultyMultiplier": 1.25,
+      "bossId": "boss_cave_troll"
+    },
+    {
+      "id": "floor_3",
+      "name": "Forgotten Crypt",
+      "order": 2,
+      "areaCount": 3,
+      "difficultyMultiplier": 1.5,
+      "bossId": "boss_lich"
+    },
+    {
+      "id": "floor_4",
+      "name": "Dragon's Lair",
+      "order": 3,
+      "areaCount": 3,
+      "difficultyMultiplier": 2.0,
+      "bossId": "boss_dragon"
+    }
+  ],
+  "characters": [
+    {
+      "id": "warrior",
+      "name": "Warrior",
+      "imageKey": "characters/warrior",
+      "initialHp": 12,
+      "maxHp": 20,
+      "initialArmor": 1,
+      "initialSupply": 6,
+      "initialCurrency": 5,
+      "combatSkill": {
+        "id": "skill_double_strike",
+        "name": "Double Strike",
+        "description": "Double damage this turn",
+        "type": "combat",
+        "effect": {
+          "type": "damage_multiplier",
+          "value": 2
+        }
+      },
+      "exploreSkill": {
+        "id": "skill_scout",
+        "name": "Scout",
+        "description": "Reveal up to 3 hidden nodes",
+        "type": "explore",
+        "effect": {
+          "type": "reveal_nodes",
+          "value": 3
+        }
+      }
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "imageKey": "characters/rogue",
+      "initialHp": 10,
+      "maxHp": 16,
+      "initialArmor": 0,
+      "initialSupply": 8,
+      "initialCurrency": 8,
+      "combatSkill": {
+        "id": "skill_backstab",
+        "name": "Backstab",
+        "description": "Deal 6 damage ignoring armor",
+        "type": "combat",
+        "effect": {
+          "type": "fixed_damage",
+          "value": 6
+        }
+      },
+      "exploreSkill": {
+        "id": "skill_evade",
+        "name": "Evade",
+        "description": "Skip current node without resolving",
+        "type": "explore",
+        "effect": {
+          "type": "skip_node",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "imageKey": "characters/mage",
+      "initialHp": 8,
+      "maxHp": 14,
+      "initialArmor": 0,
+      "initialSupply": 5,
+      "initialCurrency": 6,
+      "combatSkill": {
+        "id": "skill_fireball",
+        "name": "Fireball",
+        "description": "Use any attack consumable effect without consuming it",
+        "type": "combat",
+        "effect": {
+          "type": "free_consumable",
+          "value": 1
+        }
+      },
+      "exploreSkill": {
+        "id": "skill_foresight",
+        "name": "Foresight",
+        "description": "See the result of next event die before choosing",
+        "type": "explore",
+        "effect": {
+          "type": "preview_event",
+          "value": 1
+        }
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_rat",
+      "name": "Giant Rat",
+      "imageKey": "enemies/rat",
+      "hpByFloor": { "0": 3, "1": 4, "2": 5, "3": 6 },
+      "damageByFloor": { "0": 1, "1": 2, "2": 2, "3": 3 },
+      "rewardXpByFloor": { "0": 1, "1": 1, "2": 2, "3": 2 },
+      "rewardCurrencyByFloor": { "0": 1, "1": 1, "2": 2, "3": 2 },
+      "abilities": [],
+      "isBoss": false
+    },
+    {
+      "id": "enemy_skeleton",
+      "name": "Skeleton",
+      "imageKey": "enemies/skeleton",
+      "hpByFloor": { "0": 5, "1": 7, "2": 9, "3": 11 },
+      "damageByFloor": { "0": 2, "1": 3, "2": 4, "3": 5 },
+      "rewardXpByFloor": { "0": 2, "1": 3, "2": 4, "3": 5 },
+      "rewardCurrencyByFloor": { "0": 2, "1": 2, "2": 3, "3": 3 },
+      "abilities": [],
+      "isBoss": false
+    },
+    {
+      "id": "enemy_goblin",
+      "name": "Goblin",
+      "imageKey": "enemies/goblin",
+      "hpByFloor": { "0": 4, "1": 6, "2": 8, "3": 10 },
+      "damageByFloor": { "0": 2, "1": 2, "2": 3, "3": 4 },
+      "rewardXpByFloor": { "0": 2, "1": 2, "2": 3, "3": 4 },
+      "rewardCurrencyByFloor": { "0": 2, "1": 3, "2": 3, "3": 4 },
+      "abilities": [],
+      "isBoss": false
+    },
+    {
+      "id": "enemy_spider",
+      "name": "Giant Spider",
+      "imageKey": "enemies/spider",
+      "hpByFloor": { "0": 4, "1": 5, "2": 7, "3": 9 },
+      "damageByFloor": { "0": 1, "1": 2, "2": 3, "3": 4 },
+      "rewardXpByFloor": { "0": 2, "1": 3, "2": 3, "3": 4 },
+      "rewardCurrencyByFloor": { "0": 1, "1": 2, "2": 2, "3": 3 },
+      "abilities": ["ability_debuff_dot"],
+      "isBoss": false
+    },
+    {
+      "id": "enemy_orc",
+      "name": "Orc Warrior",
+      "imageKey": "enemies/orc",
+      "hpByFloor": { "0": 6, "1": 8, "2": 10, "3": 13 },
+      "damageByFloor": { "0": 3, "1": 4, "2": 5, "3": 6 },
+      "rewardXpByFloor": { "0": 3, "1": 4, "2": 5, "3": 6 },
+      "rewardCurrencyByFloor": { "0": 2, "1": 3, "2": 4, "3": 5 },
+      "abilities": ["ability_debuff_reduce"],
+      "isBoss": false
+    },
+    {
+      "id": "enemy_wraith",
+      "name": "Wraith",
+      "imageKey": "enemies/wraith",
+      "hpByFloor": { "0": 5, "1": 7, "2": 9, "3": 12 },
+      "damageByFloor": { "0": 2, "1": 3, "2": 4, "3": 5 },
+      "rewardXpByFloor": { "0": 3, "1": 4, "2": 5, "3": 6 },
+      "rewardCurrencyByFloor": { "0": 2, "1": 3, "2": 4, "3": 5 },
+      "abilities": ["ability_ignore_armor"],
+      "isBoss": false
+    },
+    {
+      "id": "boss_goblin_king",
+      "name": "Goblin King",
+      "imageKey": "enemies/goblin_king",
+      "hpByFloor": { "0": 12 },
+      "damageByFloor": { "0": 3 },
+      "rewardXpByFloor": { "0": 6 },
+      "rewardCurrencyByFloor": { "0": 5 },
+      "abilities": ["ability_debuff_reduce"],
+      "isBoss": true
+    },
+    {
+      "id": "boss_cave_troll",
+      "name": "Cave Troll",
+      "imageKey": "enemies/cave_troll",
+      "hpByFloor": { "1": 18 },
+      "damageByFloor": { "1": 4 },
+      "rewardXpByFloor": { "1": 8 },
+      "rewardCurrencyByFloor": { "1": 7 },
+      "abilities": [],
+      "isBoss": true
+    },
+    {
+      "id": "boss_lich",
+      "name": "Lich Lord",
+      "imageKey": "enemies/lich",
+      "hpByFloor": { "2": 22 },
+      "damageByFloor": { "2": 5 },
+      "rewardXpByFloor": { "2": 10 },
+      "rewardCurrencyByFloor": { "2": 10 },
+      "abilities": ["ability_weaken", "ability_debuff_blind"],
+      "isBoss": true
+    },
+    {
+      "id": "boss_dragon",
+      "name": "Ancient Dragon",
+      "imageKey": "enemies/dragon",
+      "hpByFloor": { "3": 30 },
+      "damageByFloor": { "3": 6 },
+      "rewardXpByFloor": { "3": 15 },
+      "rewardCurrencyByFloor": { "3": 15 },
+      "abilities": ["ability_ignore_armor"],
+      "isBoss": true
+    }
+  ],
+  "events": [
+    {
+      "id": "event_combat_weak",
+      "type": "event_combat",
+      "name": "Monster Encounter",
+      "imageKey": "events/combat",
+      "weight": 4,
+      "typeConfig": {
+        "enemyPool": ["enemy_rat", "enemy_goblin"]
+      }
+    },
+    {
+      "id": "event_combat_medium",
+      "type": "event_combat",
+      "name": "Dangerous Foe",
+      "imageKey": "events/combat",
+      "weight": 3,
+      "typeConfig": {
+        "enemyPool": ["enemy_skeleton", "enemy_spider", "enemy_orc"]
+      }
+    },
+    {
+      "id": "event_combat_strong",
+      "type": "event_combat",
+      "name": "Deadly Enemy",
+      "imageKey": "events/combat",
+      "weight": 2,
+      "typeConfig": {
+        "enemyPool": ["enemy_orc", "enemy_wraith"]
+      }
+    },
+    {
+      "id": "event_treasure",
+      "type": "event_check_reward",
+      "name": "Treasure Chest",
+      "imageKey": "events/treasure",
+      "weight": 2,
+      "typeConfig": {
+        "rewardsByDie": {
+          "1": { "type": "currency", "amount": 1 },
+          "2": { "type": "currency", "amount": 2 },
+          "3": { "type": "currency", "amount": 3 },
+          "4": { "type": "xp", "amount": 2 },
+          "5": { "type": "hp", "amount": 3 },
+          "6": {
+            "type": "consumable",
+            "amount": 1,
+            "itemId": "consumable_health_potion"
+          }
+        }
+      }
+    },
+    {
+      "id": "event_trap",
+      "type": "event_check_risk",
+      "name": "Hidden Trap",
+      "imageKey": "events/trap",
+      "weight": 2,
+      "typeConfig": {
+        "rewardsByDie": {
+          "1": { "type": "currency", "amount": 2 },
+          "2": { "type": "currency", "amount": 3 },
+          "3": { "type": "xp", "amount": 2 },
+          "4": { "type": "xp", "amount": 3 },
+          "5": { "type": "hp", "amount": 2 },
+          "6": {
+            "type": "consumable",
+            "amount": 1,
+            "itemId": "consumable_bomb"
+          }
+        },
+        "penaltiesByDie": {
+          "1": { "type": "damage", "amount": 4 },
+          "2": { "type": "damage", "amount": 3 },
+          "3": { "type": "damage", "amount": 2 },
+          "4": { "type": "debuff", "amount": 1, "debuffType": "debuff_dot" },
+          "5": { "type": "lose_currency", "amount": 2 },
+          "6": { "type": "damage", "amount": 1 }
+        }
+      }
+    },
+    {
+      "id": "event_shrine",
+      "type": "event_random",
+      "name": "Mysterious Shrine",
+      "imageKey": "events/shrine",
+      "weight": 2,
+      "typeConfig": {
+        "outcomesByDie": {
+          "1": {
+            "description": "The shrine curses you!",
+            "isPositive": false,
+            "penalty": {
+              "type": "debuff",
+              "amount": 1,
+              "debuffType": "debuff_reduce"
+            }
+          },
+          "2": { "description": "Nothing happens.", "isPositive": true },
+          "3": {
+            "description": "You find some coins.",
+            "isPositive": true,
+            "reward": { "type": "currency", "amount": 2 }
+          },
+          "4": {
+            "description": "You feel stronger.",
+            "isPositive": true,
+            "reward": { "type": "xp", "amount": 2 }
+          },
+          "5": {
+            "description": "The shrine heals you.",
+            "isPositive": true,
+            "reward": { "type": "hp", "amount": 3 }
+          },
+          "6": {
+            "description": "The shrine blesses you!",
+            "isPositive": true,
+            "reward": { "type": "hp", "amount": 5 }
+          }
+        }
+      }
+    },
+    {
+      "id": "event_merchant",
+      "type": "event_shop",
+      "name": "Traveling Merchant",
+      "imageKey": "events/shop",
+      "weight": 2,
+      "typeConfig": {
+        "itemPool": [
+          "consumable_health_potion",
+          "consumable_antidote",
+          "consumable_bomb",
+          "consumable_shield"
+        ],
+        "itemCount": 3
+      }
+    },
+    {
+      "id": "event_campfire",
+      "type": "event_rest",
+      "name": "Safe Campfire",
+      "imageKey": "events/rest",
+      "weight": 2,
+      "typeConfig": {
+        "healAmount": 4,
+        "supplyAmount": 2,
+        "trainAmount": 3
+      }
+    },
+    {
+      "id": "event_fountain",
+      "type": "event_convert",
+      "name": "Magic Fountain",
+      "imageKey": "events/fountain",
+      "weight": 1,
+      "typeConfig": {
+        "consumeType": "currency",
+        "consumeAmount": 3,
+        "receiveType": "hp",
+        "receiveAmount": 5
+      }
+    }
+  ],
+  "consumables": [
+    {
+      "id": "consumable_health_potion",
+      "name": "Health Potion",
+      "imageKey": "consumables/health_potion",
+      "category": "defense",
+      "useTiming": "any",
+      "effect": { "type": "heal", "value": 5 },
+      "buyPrice": 3,
+      "sellPrice": 1
+    },
+    {
+      "id": "consumable_antidote",
+      "name": "Antidote",
+      "imageKey": "consumables/antidote",
+      "category": "defense",
+      "useTiming": "any",
+      "effect": { "type": "remove_debuffs", "value": 1 },
+      "buyPrice": 2,
+      "sellPrice": 1
+    },
+    {
+      "id": "consumable_bomb",
+      "name": "Bomb",
+      "imageKey": "consumables/bomb",
+      "category": "attack",
+      "useTiming": "combat",
+      "effect": { "type": "damage", "value": 6 },
+      "buyPrice": 4,
+      "sellPrice": 2
+    },
+    {
+      "id": "consumable_shield",
+      "name": "Magic Shield",
+      "imageKey": "consumables/shield",
+      "category": "defense",
+      "useTiming": "combat",
+      "effect": { "type": "block_damage", "value": 5 },
+      "buyPrice": 3,
+      "sellPrice": 1
+    },
+    {
+      "id": "consumable_stun_powder",
+      "name": "Stun Powder",
+      "imageKey": "consumables/stun_powder",
+      "category": "attack",
+      "useTiming": "combat",
+      "effect": { "type": "stun", "value": 1, "duration": 1 },
+      "buyPrice": 4,
+      "sellPrice": 2
+    },
+    {
+      "id": "consumable_lucky_charm",
+      "name": "Lucky Charm",
+      "imageKey": "consumables/lucky_charm",
+      "category": "defense",
+      "useTiming": "beforeCheck",
+      "effect": { "type": "auto_success", "value": 1 },
+      "buyPrice": 5,
+      "sellPrice": 2
+    }
+  ]
+}
