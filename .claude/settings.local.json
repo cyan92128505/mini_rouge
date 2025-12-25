@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter test:*)",
+      "Bash(fvm flutter test:*)",
+      "Bash(fvm dart run:*)"
+    ]
+  }
+}
